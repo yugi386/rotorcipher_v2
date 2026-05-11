@@ -1,0 +1,154 @@
+# RotorCipher V2
+
+RotorCipher V2 is an academic reference implementation of a synchronous stream
+cipher written in Rust. It combines virtual rotors with standard cryptographic
+primitives: Argon2id for password-based key derivation, SHAKE256 for topology
+derivation and final expansion, and HMAC-SHA3-512 for the current file integrity
+mode.
+
+The project is intended for experimentation, reproducibility, and cryptanalysis.
+It should not be treated as a substitute for established authenticated ciphers
+such as AES-GCM, ChaCha20-Poly1305, or other audited constructions.
+
+## Features
+
+- Dynamic rotor topology derived from password, salt, and nonce.
+- Argon2id key derivation with 64 MiB memory cost, 3 iterations, parallelism 1,
+  and a 64-byte output seed.
+- Five virtual rotors built from prime-length subrotors in the range 300..=10000.
+- Modular mixing inspired by IDEA's multiplication modulo 2^16 + 1.
+- Fifth-rotor sampling into a 64-byte temporary table.
+- Final SHAKE256 expansion from `T || block_counter` to 1024-byte keystream blocks.
+- In-place XOR encryption/decryption for byte buffers.
+- File encryption helper with a prepended 64-byte HMAC-SHA3-512 tag.
+- Constant-time MAC comparison and explicit zeroization of the derived seed and
+  MAC key.
+- SIMD XOR paths for x86_64 AVX2 and SSE2, with a scalar fallback.
+
+## Algorithm Summary
+
+Initialization:
+
+1. `Argon2id(password, salt)` derives a 64-byte seed.
+2. `SHAKE256("ROTORCIPHER-V2" || seed || nonce)` derives the rotor topology.
+3. The implementation generates the first 640 primes in `300..=10000`.
+4. The prime list is permuted using 640 11-bit keys read from SHAKE256 output.
+5. Five nibbles define the number of subrotors in each rotor, giving 17 to 32
+   subrotors per rotor.
+6. Each subrotor receives its byte contents and initial cursor from SHAKE256.
+
+Keystream block generation:
+
+1. Rotors `R1` through `R4` each generate 1040 bytes.
+2. Rotor `R5` generates 32 bytes, interpreted as 64 nibbles.
+3. The four data-rotor outputs are mixed byte by byte:
+
+   ```text
+   M[i] = (mul65537(R1[i], R2[i]) + mul65537(R3[i], R4[i])) mod 256
+   ```
+
+4. The 64 nibbles from `R5` select 64 positions from `M`, producing table `T`.
+5. `SHAKE256(T || block_counter)` expands the selected table to a 1024-byte
+   keystream block.
+
+The current nibble-step sampler uses jumps in `0..=15`. Starting from the first
+nibble, the 64 selections can only reach positions up to 960 in the 1040-byte
+mixed buffer before wraparound would become relevant. This behavior is part of
+the current implementation and is discussed in the paper.
+
+## Installation
+
+Add the local crate to another Rust project:
+
+```toml
+[dependencies]
+rotorcypher = { path = "." }
+```
+
+The crate name is `rotorcypher`, matching `Cargo.toml`.
+
+## In-Memory Usage
+
+```rust
+use rotorcypher::{RotorCipher, RotorError, random_salt_nonce};
+
+fn main() -> Result<(), RotorError> {
+    let password = b"super_secret_password";
+    let (salt, nonce) = random_salt_nonce();
+
+    let mut cipher = RotorCipher::new(password, &salt, &nonce)?;
+    let mut data = b"Confidential message for HQ.".to_vec();
+    let original = data.clone();
+
+    cipher.apply_keystream_in_place(&mut data);
+
+    let mut decipher = RotorCipher::new(password, &salt, &nonce)?;
+    decipher.apply_keystream_in_place(&mut data);
+
+    assert_eq!(data, original);
+    Ok(())
+}
+```
+
+## File Encryption
+
+The file helper writes:
+
+```text
+[64-byte HMAC tag][ciphertext]
+```
+
+The file helper uses Encrypt-then-MAC. The HMAC tag is computed over a fixed
+format domain, the salt, the nonce, the plaintext length, and the ciphertext.
+During decryption the tag is verified before the plaintext output file is
+created.
+
+```rust
+use rotorcypher::{RotorCipher, random_salt_nonce};
+
+fn file_example() -> Result<(), Box<dyn std::error::Error>> {
+    let password = b"my_strong_pass";
+    let (salt, nonce) = random_salt_nonce();
+
+    RotorCipher::cifrar_arquivo(password, &salt, &nonce, "doc.txt")?;
+    RotorCipher::decifrar_arquivo(password, &salt, &nonce, "doc.txt.enc")?;
+
+    Ok(())
+}
+```
+
+The resulting decrypted file is written as `doc.txt.enc.dec`.
+
+## Security Notes
+
+- Reusing the same `password`, `salt`, and `nonce` reproduces the same keystream.
+  Do not reuse a nonce with the same password and salt.
+- A long internal period does not prove cryptographic security and does not by
+  itself prevent keystream reuse.
+- Password security is bounded by password entropy and the configured Argon2id
+  cost.
+- The file tag authenticates the current format domain, salt, nonce, plaintext
+  length, and ciphertext. Callers must still ensure that nonces are unique for a
+  given password and salt.
+- Passing Diehard, Dieharder, SmallCrush, or Crush is useful statistical
+  screening, but it is not a proof of cryptographic security.
+
+## Tests And Reports
+
+This repository contains supporting experiments and reports, including:
+
+- Avalanche reports in `tests/reports/`.
+- Diehard files and reports in `diehard/`.
+- Dieharder reports in `dieharder_*.txt`.
+- TestU01 SmallCrush reports in `testU01/`.
+- TestU01 Crush reports in `Test_crush_*.txt`.
+- SIGABA-style reduced known-plaintext reports in `tests/reports/`, generated
+  by `cargo test --features cryptanalysis --test sigaba_known_plaintext -- --nocapture`.
+
+There is also a partial `Test_bigCrush_00.txt` artifact. It should not be cited
+as a completed BigCrush result unless a full run is produced and preserved.
+
+## License
+
+No license file is currently declared in this repository. Add a `LICENSE` file
+and matching `Cargo.toml` metadata before publishing or redistributing the code.

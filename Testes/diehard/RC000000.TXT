@@ -1,0 +1,333 @@
+ BIRTHDAY SPACINGS TEST, M= 512 N=2**24 LAMBDA=  2.0000
+           RC000000.BIN    using bits  1 to 24 p-value=  .532541
+           RC000000.BIN    using bits  2 to 25 p-value=  .663248
+           RC000000.BIN    using bits  3 to 26 p-value=  .529901
+           RC000000.BIN    using bits  4 to 27 p-value=  .229248
+           RC000000.BIN    using bits  5 to 28 p-value=  .609870
+           RC000000.BIN    using bits  6 to 29 p-value=  .714198
+           RC000000.BIN    using bits  7 to 30 p-value=  .715640
+           RC000000.BIN    using bits  8 to 31 p-value=  .541093
+           RC000000.BIN    using bits  9 to 32 p-value=  .579856
+   The 9 p-values were
+        .532541   .663248   .529901   .229248   .609870
+        .714198   .715640   .541093   .579856
+  A KSTEST for the 9 p-values yields  .864981
+--------------------------------------------------------------------------------
+           OPERM5 test for file RC000000.BIN   
+ chisquare for 99 degrees of freedom=104.832; p-value= .675068
+           OPERM5 test for file RC000000.BIN   
+ chisquare for 99 degrees of freedom= 75.856; p-value= .040462
+--------------------------------------------------------------------------------
+    Binary rank test for RC000000.BIN   
+         Rank test for 31x31 binary matrices:
+        rows from leftmost 31 bits of each 32-bit integer
+      rank   observed  expected (o-e)^2/e  sum
+        28       231     211.4  1.813725    1.814
+        29      5150    5134.0   .049800    1.864
+        30     23137   23103.0   .049899    1.913
+        31     11482   11551.5   .418442    2.332
+  chisquare= 2.332 for 3 d. of f.; p-value= .556932
+    Binary rank test for RC000000.BIN   
+         Rank test for 32x32 binary matrices:
+        rows from leftmost 32 bits of each 32-bit integer
+      rank   observed  expected (o-e)^2/e  sum
+        29       225     211.4   .872538     .873
+        30      5088    5134.0   .412337    1.285
+        31     23044   23103.0   .150912    1.436
+        32     11643   11551.5   .724388    2.160
+  chisquare= 2.160 for 3 d. of f.; p-value= .530980
+--------------------------------------------------------------------------------
+ b-rank test for bits  1 to  8 p=1-exp(-SUM/2)= .10484
+ b-rank test for bits  2 to  9 p=1-exp(-SUM/2)= .57225
+ b-rank test for bits  3 to 10 p=1-exp(-SUM/2)= .11092
+ b-rank test for bits  4 to 11 p=1-exp(-SUM/2)= .12342
+ b-rank test for bits  5 to 12 p=1-exp(-SUM/2)= .39728
+ b-rank test for bits  6 to 13 p=1-exp(-SUM/2)= .46660
+ b-rank test for bits  7 to 14 p=1-exp(-SUM/2)= .40793
+ b-rank test for bits  8 to 15 p=1-exp(-SUM/2)= .81281
+ b-rank test for bits  9 to 16 p=1-exp(-SUM/2)= .23707
+ b-rank test for bits 10 to 17 p=1-exp(-SUM/2)= .01556
+ b-rank test for bits 11 to 18 p=1-exp(-SUM/2)= .69217
+ b-rank test for bits 12 to 19 p=1-exp(-SUM/2)= .63341
+ b-rank test for bits 13 to 20 p=1-exp(-SUM/2)= .74524
+ b-rank test for bits 14 to 21 p=1-exp(-SUM/2)= .46528
+ b-rank test for bits 15 to 22 p=1-exp(-SUM/2)= .38853
+ b-rank test for bits 16 to 23 p=1-exp(-SUM/2)= .97646
+ b-rank test for bits 17 to 24 p=1-exp(-SUM/2)= .78059
+ b-rank test for bits 18 to 25 p=1-exp(-SUM/2)= .30741
+ b-rank test for bits 19 to 26 p=1-exp(-SUM/2)= .19700
+ b-rank test for bits 20 to 27 p=1-exp(-SUM/2)= .36398
+ b-rank test for bits 21 to 28 p=1-exp(-SUM/2)= .42991
+ b-rank test for bits 22 to 29 p=1-exp(-SUM/2)= .17173
+ b-rank test for bits 23 to 30 p=1-exp(-SUM/2)= .27235
+ b-rank test for bits 24 to 31 p=1-exp(-SUM/2)= .52125
+ b-rank test for bits 25 to 32 p=1-exp(-SUM/2)= .83688
+   TEST SUMMARY, 25 tests on 100,000 random 6x8 matrices
+ These should be 25 uniform [0,1] random variables:
+     .104841     .572254     .110917     .123422     .397277
+     .466599     .407926     .812812     .237073     .015559
+     .692174     .633406     .745237     .465281     .388528
+     .976457     .780588     .307407     .196999     .363977
+     .429913     .171731     .272353     .521247     .836882
+   brank test summary for RC000000.BIN   
+       The KS test for those 25 supposed UNI's yields
+                    KS p-value= .520370
+--------------------------------------------------------------------------------
+  No. missing words should average  141909. with sigma=428.
+ tst no  1:  142162 missing words,     .59 sigmas from mean, p-value= .72252
+ tst no  2:  142278 missing words,     .86 sigmas from mean, p-value= .80549
+ tst no  3:  141532 missing words,    -.88 sigmas from mean, p-value= .18899
+ tst no  4:  142141 missing words,     .54 sigmas from mean, p-value= .70585
+ tst no  5:  141633 missing words,    -.65 sigmas from mean, p-value= .25926
+ tst no  6:  141736 missing words,    -.40 sigmas from mean, p-value= .34275
+ tst no  7:  142213 missing words,     .71 sigmas from mean, p-value= .76100
+ tst no  8:  141656 missing words,    -.59 sigmas from mean, p-value= .27696
+ tst no  9:  142401 missing words,    1.15 sigmas from mean, p-value= .87467
+ tst no 10:  142057 missing words,     .35 sigmas from mean, p-value= .63496
+ tst no 11:  141301 missing words,   -1.42 sigmas from mean, p-value= .07761
+ tst no 12:  142057 missing words,     .35 sigmas from mean, p-value= .63496
+ tst no 13:  142290 missing words,     .89 sigmas from mean, p-value= .81311
+ tst no 14:  141090 missing words,   -1.91 sigmas from mean, p-value= .02779
+ tst no 15:  142302 missing words,     .92 sigmas from mean, p-value= .82055
+ tst no 16:  141983 missing words,     .17 sigmas from mean, p-value= .56833
+ tst no 17:  141981 missing words,     .17 sigmas from mean, p-value= .56650
+ tst no 18:  141424 missing words,   -1.13 sigmas from mean, p-value= .12841
+ tst no 19:  141821 missing words,    -.21 sigmas from mean, p-value= .41825
+ tst no 20:  142713 missing words,    1.88 sigmas from mean, p-value= .96979
+--------------------------------------------------------------------------------
+    OPSO for RC000000.BIN    using bits 23 to 32        141919   .033  .5133
+    OPSO for RC000000.BIN    using bits 22 to 31        142074   .568  .7149
+    OPSO for RC000000.BIN    using bits 21 to 30        142239  1.137  .8722
+    OPSO for RC000000.BIN    using bits 20 to 29        142407  1.716  .9569
+    OPSO for RC000000.BIN    using bits 19 to 28        142024   .395  .6537
+    OPSO for RC000000.BIN    using bits 18 to 27        141807  -.353  .3621
+    OPSO for RC000000.BIN    using bits 17 to 26        141784  -.432  .3328
+    OPSO for RC000000.BIN    using bits 16 to 25        141884  -.087  .4652
+    OPSO for RC000000.BIN    using bits 15 to 24        142155   .847  .8015
+    OPSO for RC000000.BIN    using bits 14 to 23        142228  1.099  .8641
+    OPSO for RC000000.BIN    using bits 13 to 22        141999   .309  .6214
+    OPSO for RC000000.BIN    using bits 12 to 21        141853  -.194  .4230
+    OPSO for RC000000.BIN    using bits 11 to 20        141814  -.329  .3712
+    OPSO for RC000000.BIN    using bits 10 to 19        141783  -.436  .3316
+    OPSO for RC000000.BIN    using bits  9 to 18        141685  -.774  .2196
+    OPSO for RC000000.BIN    using bits  8 to 17        142088   .616  .7311
+    OPSO for RC000000.BIN    using bits  7 to 16        142560  2.244  .9876
+    OPSO for RC000000.BIN    using bits  6 to 15        141741  -.580  .2808
+    OPSO for RC000000.BIN    using bits  5 to 14        141925   .054  .5215
+    OPSO for RC000000.BIN    using bits  4 to 13        141852  -.198  .4216
+    OPSO for RC000000.BIN    using bits  3 to 12        142477  1.957  .9749
+    OPSO for RC000000.BIN    using bits  2 to 11        141552 -1.232  .1089
+    OPSO for RC000000.BIN    using bits  1 to 10        142208  1.030  .8485
+    OQSO for RC000000.BIN    using bits 28 to 32        141877  -.110  .4564
+    OQSO for RC000000.BIN    using bits 27 to 31        142240  1.121  .8688
+    OQSO for RC000000.BIN    using bits 26 to 30        141805  -.354  .3618
+    OQSO for RC000000.BIN    using bits 25 to 29        141764  -.493  .3111
+    OQSO for RC000000.BIN    using bits 24 to 28        142234  1.101  .8645
+    OQSO for RC000000.BIN    using bits 23 to 27        141526 -1.299  .0969
+    OQSO for RC000000.BIN    using bits 22 to 26        141595 -1.066  .1433
+    OQSO for RC000000.BIN    using bits 21 to 25        141735  -.591  .2773
+    OQSO for RC000000.BIN    using bits 20 to 24        142080   .579  .7186
+    OQSO for RC000000.BIN    using bits 19 to 23        141982   .246  .5973
+    OQSO for RC000000.BIN    using bits 18 to 22        141663  -.835  .2019
+    OQSO for RC000000.BIN    using bits 17 to 21        141833  -.259  .3979
+    OQSO for RC000000.BIN    using bits 16 to 20        141547 -1.228  .1097
+    OQSO for RC000000.BIN    using bits 15 to 19        142050   .477  .6833
+    OQSO for RC000000.BIN    using bits 14 to 18        141744  -.560  .2876
+    OQSO for RC000000.BIN    using bits 13 to 17        141079 -2.815  .0024
+    OQSO for RC000000.BIN    using bits 12 to 16        141123 -2.666  .0038
+    OQSO for RC000000.BIN    using bits 11 to 15        141897  -.042  .4833
+    OQSO for RC000000.BIN    using bits 10 to 14        141732  -.601  .2739
+    OQSO for RC000000.BIN    using bits  9 to 13        141822  -.296  .3836
+    OQSO for RC000000.BIN    using bits  8 to 12        141876  -.113  .4550
+    OQSO for RC000000.BIN    using bits  7 to 11        141592 -1.076  .1410
+    OQSO for RC000000.BIN    using bits  6 to 10        141824  -.289  .3862
+    OQSO for RC000000.BIN    using bits  5 to  9        142085   .595  .7242
+    OQSO for RC000000.BIN    using bits  4 to  8        142125   .731  .7676
+    OQSO for RC000000.BIN    using bits  3 to  7        141613 -1.005  .1576
+    OQSO for RC000000.BIN    using bits  2 to  6        142366  1.548  .9392
+    OQSO for RC000000.BIN    using bits  1 to  5        141914   .016  .5063
+     DNA for RC000000.BIN    using bits 31 to 32        141574  -.989  .1613
+     DNA for RC000000.BIN    using bits 30 to 31        141477 -1.275  .1011
+     DNA for RC000000.BIN    using bits 29 to 30        141973   .188  .5745
+     DNA for RC000000.BIN    using bits 28 to 29        141461 -1.323  .0930
+     DNA for RC000000.BIN    using bits 27 to 28        142068   .468  .6801
+     DNA for RC000000.BIN    using bits 26 to 27        142284  1.105  .8655
+     DNA for RC000000.BIN    using bits 25 to 26        141733  -.520  .3015
+     DNA for RC000000.BIN    using bits 24 to 25        142187   .819  .7936
+     DNA for RC000000.BIN    using bits 23 to 24        141966   .167  .5664
+     DNA for RC000000.BIN    using bits 22 to 23        141802  -.317  .3758
+     DNA for RC000000.BIN    using bits 21 to 22        142143   .689  .7547
+     DNA for RC000000.BIN    using bits 20 to 21        142248   .999  .8411
+     DNA for RC000000.BIN    using bits 19 to 20        141463 -1.317  .0940
+     DNA for RC000000.BIN    using bits 18 to 19        141704  -.606  .2724
+     DNA for RC000000.BIN    using bits 17 to 18        141471 -1.293  .0980
+     DNA for RC000000.BIN    using bits 16 to 17        142318  1.206  .8860
+     DNA for RC000000.BIN    using bits 15 to 16        142003   .276  .6088
+     DNA for RC000000.BIN    using bits 14 to 15        141981   .211  .5837
+     DNA for RC000000.BIN    using bits 13 to 14        141628  -.830  .2033
+     DNA for RC000000.BIN    using bits 12 to 13        141772  -.405  .3427
+     DNA for RC000000.BIN    using bits 11 to 12        141876  -.098  .4608
+     DNA for RC000000.BIN    using bits 10 to 11        141985   .223  .5883
+     DNA for RC000000.BIN    using bits  9 to 10        142247   .996  .8404
+     DNA for RC000000.BIN    using bits  8 to  9        142276  1.082  .8603
+     DNA for RC000000.BIN    using bits  7 to  8        142512  1.778  .9623
+     DNA for RC000000.BIN    using bits  6 to  7        141477 -1.275  .1011
+     DNA for RC000000.BIN    using bits  5 to  6        141962   .155  .5617
+     DNA for RC000000.BIN    using bits  4 to  5        141858  -.151  .4398
+     DNA for RC000000.BIN    using bits  3 to  4        141403 -1.494  .0676
+     DNA for RC000000.BIN    using bits  2 to  3        142298  1.147  .8742
+     DNA for RC000000.BIN    using bits  1 to  2        141621  -.851  .1975
+--------------------------------------------------------------------------------
+   Test results for RC000000.BIN   
+ Chi-square with 5^5-5^4=2500 d.of f. for sample size:2560000
+                               chisquare  equiv normal  p-value
+  Results fo COUNT-THE-1's in successive bytes:
+ byte stream for RC000000.BIN     2490.14      -.139      .444566
+ byte stream for RC000000.BIN     2647.84      2.091      .981726
+--------------------------------------------------------------------------------
+ Chi-square with 5^5-5^4=2500 d.of f. for sample size: 256000
+                      chisquare  equiv normal  p value
+  Results for COUNT-THE-1's in specified bytes:
+           bits  1 to  8  2638.56      1.959      .974972
+           bits  2 to  9  2595.87      1.356      .912414
+           bits  3 to 10  2520.62       .292      .614723
+           bits  4 to 11  2520.06       .284      .611668
+           bits  5 to 12  2418.10     -1.158      .123385
+           bits  6 to 13  2468.11      -.451      .325986
+           bits  7 to 14  2381.55     -1.675      .046949
+           bits  8 to 15  2426.27     -1.043      .148544
+           bits  9 to 16  2561.88       .875      .809228
+           bits 10 to 17  2570.90      1.003      .841996
+           bits 11 to 18  2538.34       .542      .706166
+           bits 12 to 19  2379.67     -1.702      .044404
+           bits 13 to 20  2394.31     -1.495      .067490
+           bits 14 to 21  2339.48     -2.270      .011599
+           bits 15 to 22  2618.24      1.672      .952754
+           bits 16 to 23  2520.15       .285      .612166
+           bits 17 to 24  2510.49       .148      .558993
+           bits 18 to 25  2510.98       .155      .561677
+           bits 19 to 26  2365.46     -1.903      .028543
+           bits 20 to 27  2465.10      -.494      .310795
+           bits 21 to 28  2575.30      1.065      .856529
+           bits 22 to 29  2536.93       .522      .699246
+           bits 23 to 30  2599.69      1.410      .920701
+           bits 24 to 31  2637.66      1.947      .974225
+           bits 25 to 32  2493.08      -.098      .461019
+--------------------------------------------------------------------------------
+           CDPARK: result of ten tests on file RC000000.BIN   
+            Of 12,000 tries, the average no. of successes
+                 should be 3523 with sigma=21.9
+            Successes: 3536    z-score:   .594 p-value: .723613
+            Successes: 3494    z-score: -1.324 p-value: .092718
+            Successes: 3499    z-score: -1.096 p-value: .136563
+            Successes: 3555    z-score:  1.461 p-value: .928018
+            Successes: 3530    z-score:   .320 p-value: .625377
+            Successes: 3549    z-score:  1.187 p-value: .882429
+            Successes: 3513    z-score:  -.457 p-value: .323972
+            Successes: 3529    z-score:   .274 p-value: .607947
+            Successes: 3505    z-score:  -.822 p-value: .205562
+            Successes: 3515    z-score:  -.365 p-value: .357445
+ 
+           square size   avg. no.  parked   sample sigma
+             100.            3522.500       19.620
+            KSTEST for the above 10: p=  .007553
+--------------------------------------------------------------------------------
+               This is the MINIMUM DISTANCE test
+              for random integers in the file RC000000.BIN   
+     Sample no.    d^2     avg     equiv uni            
+           5     .1731    .6373     .159682
+          10    1.6159    .6685     .802894
+          15     .7303    .7654     .520008
+          20    2.3666    .9673     .907306
+          25    3.9364   1.0717     .980865
+          30     .9201   1.0315     .603367
+          35     .4219    .9184     .345580
+          40    1.3658    .9342     .746558
+          45    2.2155    .9368     .892113
+          50    5.2945   1.0499     .995113
+          55     .7477   1.0848     .528345
+          60     .8928   1.0554     .592325
+          65     .2118   1.0053     .191703
+          70    5.5116   1.1379     .996071
+          75    1.5375   1.1261     .786742
+          80    1.1055   1.0969     .670799
+          85    2.0679   1.1295     .874861
+          90     .6845   1.1409     .497391
+          95     .1426   1.1264     .133515
+         100     .2608   1.0820     .230561
+     MINIMUM DISTANCE TEST for RC000000.BIN   
+          Result of KS test on 20 transformed mindist^2's:
+                                  p-value= .640297
+--------------------------------------------------------------------------------
+               The 3DSPHERES test for file RC000000.BIN   
+ sample no:  1     r^3=   2.677     p-value= .08537
+ sample no:  2     r^3=  87.544     p-value= .94597
+ sample no:  3     r^3=   1.175     p-value= .03842
+ sample no:  4     r^3=  31.937     p-value= .65512
+ sample no:  5     r^3=    .424     p-value= .01404
+ sample no:  6     r^3=   8.486     p-value= .24639
+ sample no:  7     r^3=  53.702     p-value= .83305
+ sample no:  8     r^3=  30.955     p-value= .64365
+ sample no:  9     r^3=  25.079     p-value= .56654
+ sample no: 10     r^3=  16.100     p-value= .41530
+ sample no: 11     r^3=    .393     p-value= .01300
+ sample no: 12     r^3=  54.675     p-value= .83838
+ sample no: 13     r^3=  26.745     p-value= .58997
+ sample no: 14     r^3=  41.032     p-value= .74531
+ sample no: 15     r^3=  10.241     p-value= .28919
+ sample no: 16     r^3= 165.752     p-value= .99601
+ sample no: 17     r^3=  30.671     p-value= .64025
+ sample no: 18     r^3=  30.958     p-value= .64368
+ sample no: 19     r^3=  40.167     p-value= .73786
+ sample no: 20     r^3=  37.237     p-value= .71097
+       3DSPHERES test for file RC000000.BIN         p-value= .626828
+--------------------------------------------------------------------------------
+            RESULTS OF SQUEEZE TEST FOR RC000000.BIN   
+         Table of standardized frequency counts
+     ( (obs-exp)/sqrt(exp) )^2
+        for j taking values <=6,7,8,...,47,>=48:
+     -.1      .1     1.3     -.8      .8      .8
+      .7      .0      .1     -.6      .2      .4
+      .7     -.6      .2    -1.3    -1.3     1.2
+     -.1      .5     1.0      .3      .9    -1.6
+     2.1      .2    -2.0    -1.5     -.1     -.5
+      .1     -.3      .1    -2.5      .3    -1.6
+     -.2     -.1     2.1     1.5     -.6    -1.0
+     2.7
+           Chi-square with 42 degrees of freedom: 50.392
+              z-score=   .916  p-value= .824677
+______________________________________________________________
+--------------------------------------------------------------------------------
+                Test no.  1      p-value  .777202
+                Test no.  2      p-value  .701851
+                Test no.  3      p-value  .605501
+                Test no.  4      p-value  .824750
+                Test no.  5      p-value  .275512
+                Test no.  6      p-value  .624290
+                Test no.  7      p-value  .317450
+                Test no.  8      p-value  .513249
+                Test no.  9      p-value  .684071
+                Test no. 10      p-value  .902600
+   Results of the OSUM test for RC000000.BIN   
+        KSTEST on the above 10 p-values:  .791594
+--------------------------------------------------------------------------------
+           The RUNS test for file RC000000.BIN   
+     Up and down runs in a sample of 10000
+_________________________________________________ 
+                 Run test for RC000000.BIN   :
+       runs up; ks test for 10 p's: .148138
+     runs down; ks test for 10 p's: .374080
+                 Run test for RC000000.BIN   :
+       runs up; ks test for 10 p's: .786213
+     runs down; ks test for 10 p's: .228668
+--------------------------------------------------------------------------------
+                Results of craps test for RC000000.BIN   
+  No. of wins:  Observed Expected
+                                98204    98585.86
+ Chisq=  25.71 for 20 degrees of freedom, p=  .82440
+               Throws Observed Expected  Chisq     Sum
+            SUMMARY  FOR RC000000.BIN   
+                p-value for no. of wins: .043828
+                p-value for throws/game: .824395
+  Test completed.  File RC000000.BIN   
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

@@ -1,0 +1,10 @@
+target/release/rotorcipher_testu01 --meta dieharder00.md --show-params --quiet | dieharder -a -g 200 > dieharder_00.txt
+target/release/rotorcipher_testu01 --meta dieharder01.md --show-params --quiet | dieharder -a -g 200 > dieharder_01.txt
+target/release/rotorcipher_testu01 --meta dieharder02.md --show-params --quiet | dieharder -a -g 200 > dieharder_02.txt
+target/release/rotorcipher_testu01 --meta dieharder03.md --show-params --quiet | dieharder -a -g 200 > dieharder_03.txt
+target/release/rotorcipher_testu01 --meta dieharder04.md --show-params --quiet | dieharder -a -g 200 > dieharder_04.txt
+target/release/rotorcipher_testu01 --meta dieharder05.md --show-params --quiet | dieharder -a -g 200 > dieharder_05.txt
+target/release/rotorcipher_testu01 --meta dieharder06.md --show-params --quiet | dieharder -a -g 200 > dieharder_06.txt
+target/release/rotorcipher_testu01 --meta dieharder07.md --show-params --quiet | dieharder -a -g 200 > dieharder_07.txt
+target/release/rotorcipher_testu01 --meta dieharder08.md --show-params --quiet | dieharder -a -g 200 > dieharder_08.txt
+target/release/rotorcipher_testu01 --meta dieharder09.md --show-params --quiet | dieharder -a -g 200 > dieharder_09.txt

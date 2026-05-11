@@ -1,0 +1,11 @@
+target/release/rotorcipher_testu01 --meta testu00-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_00.txt
+target/release/rotorcipher_testu01 --meta testu01-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_01.txt
+target/release/rotorcipher_testu01 --meta testu02-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_02.txt
+target/release/rotorcipher_testu01 --meta testu03-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_03.txt
+target/release/rotorcipher_testu01 --meta testu04-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_04.txt
+target/release/rotorcipher_testu01 --meta testu05-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_05.txt
+target/release/rotorcipher_testu01 --meta testu06-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_06.txt
+target/release/rotorcipher_testu01 --meta testu07-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_07.txt
+target/release/rotorcipher_testu01 --meta testu08-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_08.txt
+target/release/rotorcipher_testu01 --meta testu09-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_09.txt
+target/release/rotorcipher_testu01 --meta testu10-small-new.md --quiet | ./tools/testu01_stdin small 2>&1 | tee Test_small_10.txt
